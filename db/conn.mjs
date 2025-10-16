@@ -1,14 +1,18 @@
-import { MongoClient } from "mongodb";
+import mongoose from 'mongoose';
+import 'dotenv/config';
+ 
 
-const client = new MongoClient(process.env.ATLAS_URI);
+const ATLAS_URI = process.env.ATLAS_URI;
 
-let conn;
 try {
-  conn = await client.connect();
+  await mongoose.connect(ATLAS_URI, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+    dbName: "sample_training",
+  });
+  console.log("Connected to mongoose.")
 } catch (e) {
   console.error(e);
 }
 
-let db = conn.db("sample_training");
-
-export default db;
+export default mongoose;
